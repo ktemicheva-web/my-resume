@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме Темічева</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Roboto Flex", sans-serif;
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 36px 16px;
+            line-height: 1.6;
+        }
+        .resume {
+            max-width: 940px;
+            margin: 0 auto;
+            background: #ffffff;
+            display: flex;
+            flex-direction: row-reverse;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+        .main-content {
+            flex: 2.1;
+            padding: 36px 38px;
+            background: #ffffff;
+        }
+        .sidebar {
+            flex: 1;
+            background: #dbeafe;
+            color: #1e293b;
+            padding: 36px 26px;
+            border-right: 1px solid #bfdbfe;
+        }
+        .photo-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #f1f5f9;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #93c5fd;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+        .role {
+            display: inline-block;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #1d4ed8;
+            background: #eff6ff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 17px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1e3a8a;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 4px solid #2563eb;
+        }
+        .main-content h2:first-of-type {
+            margin-top: 12px;
+        }
+        h3 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 14px;
+            margin-bottom: 8px;
+        }
+        p {
+            margin-bottom: 12px;
+            font-size: 14.5px;
+        }
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 14px;
+            font-size: 14.5px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        a {
+            color: #1d4ed8;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .meta {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .tag {
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        @media (max-width: 720px) {
+            .resume {
+                flex-direction: column;
+            }
+            .sidebar {
+                border-right: none;
+                border-top: 1px solid #bfdbfe;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <div class="main-content">
+            <h1>Крістіна Темічева</h1>
+            <div class="role">Студентка спеціальності «Комп'ютерні науки» (КН)</div>
+            <p>
+                Здобуваю освіту за спеціальністю «Комп'ютерні науки» у Смілянському технологічному фаховому коледжі НУХТ (м. Сміла).
+                Захоплююся сучасною веброзробкою, створенням зручних інтерфейсів, роботою з даними та цифровим дизайном.
+                Постійно вдосконалюю технічні навички на практиці та відкрита до цікавих навчальних і командних проєктів.
+            </p>
+
+            <h2>Освіта</h2>
+            <p><strong>Смілянський технологічний фаховий коледж Національного університету харчових технологій (СТФК НУХТ)</strong></p>
+            <div class="meta">Фаховий молодший бакалавр з комп'ютерних наук (КН) | м. Сміла, Україна</div>
+            <p>
+                У процесі навчання опановую створення вебсайтів (HTML5, CSS3), основи програмування та побудови алгоритмів,
+                проєктування баз даних, комп'ютерну графіку, а також принципи роботи комп'ютерних мереж і операційних систем.
+            </p>
+
+            <h2>Досвід та проєкти</h2>
+            <p><strong>Практичні роботи з веброзробки та ІТ</strong></p>
+            <div class="meta">HTML5, CSS3, Google Fonts, бази даних | Україна</div>
+            <p>
+                Виконую практичні завдання зі створення адаптивних вебсторінок, оформлення контенту за допомогою каскадних таблиць стилів,
+                структурування інформації та роботи з прикладним програмним забезпеченням.
+            </p>
+
+            <h3>Навчальні проєкти</h3>
+            <ol>
+                <li><a href="https://github.com" target="_blank">Персональна вебсторінка-резюме (HTML5 / CSS3)</a></li>
+                <li><a href="https://github.com" target="_blank">Створення та наповнення навчальних баз даних</a></li>
+                <li><a href="https://github.com" target="_blank">Проєктування схем мереж та векторна графіка</a></li>
+            </ol>
+
+            <h3>Ключові навички у роботі</h3>
+            <ul>
+                <li>Семантична верстка вебсторінок на HTML5 та стилізація через CSS3 (Flexbox, шрифти Google Fonts)</li>
+                <li>Організація та обробка інформації в електронних таблицях і системах керування базами даних</li>
+                <li>Акуратність у коді, дотримання вимог технічного завдання та вміння швидко розбиратися в новому матеріалі</li>
+            </ul>
+        </div>
+
+        <div class="sidebar">
+            <div class="photo-box">
+                <img src="img/my-photo.png" alt="My photo">
+            </div>
+
+            <h2>Контакти</h2>
+            <p>Місто: Сміла, Україна</p>
+            <p>Тел.: <a href="tel:+380997816642">+38 099 781 66 42</a></p>
+            <p>Email: <a href="mailto:ktemicheva@gmail.com">ktemicheva@gmail.com</a></p>
+
+            <h2>Tech skills</h2>
+            <div class="tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">SQL / БД</span>
+            </div>
+            <ul>
+                <li>HTML5 / CSS3</li>
+                <li>MS Excel / LibreOffice Base</li>
+                <li>AutoCAD / Inkscape</li>
+                <li>Cisco Packet Tracer</li>
+            </ul>
+
+            <h2>Soft skills</h2>
+            <ul>
+                <li>Відповідальність</li>
+                <li>Швидке навчання</li>
+                <li>Комунікабельність</li>
+                <li>Teamwork</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
