@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Drag and Drop — Межі екрана</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #f8fafc;
+      font-family: Arial, sans-serif;
+    }
+    .info {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .draggable {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: grab;
+      user-select: none;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+    }
+    .draggable:active {
+      cursor: grabbing;
+    }
+    #obj1 {
+      top: 90px;
+      left: 80px;
+      width: 120px;
+      height: 120px;
+      background: rgba(59, 130, 246, 0.45);
+      border-radius: 6px;
+    }
+    #obj2 {
+      top: 90px;
+      left: 250px;
+      width: 130px;
+      height: 130px;
+      background: rgba(34, 197, 94, 0.45);
+      border-radius: 50%;
+    }
+    #obj3 {
+      top: 90px;
+      left: 430px;
+      width: 170px;
+      height: 100px;
+      background: rgba(239, 68, 68, 0.45);
+      border-radius: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="info" id="coords">Перетягніть об'єкт мишею в межах вікна</div>
+  <div id="obj1" class="draggable">Квадрат</div>
+  <div id="obj2" class="draggable">Коло</div>
+  <div id="obj3" class="draggable">Прямокутник</div>
+
+  <script>
+    const coords = document.getElementById('coords');
+    const items = document.querySelectorAll('.draggable');
+
+    items.forEach(el => {
+      let offsetX = 0, offsetY = 0, isDragging = false;
+
+      el.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        offsetX = e.clientX - el.offsetLeft;
+        offsetY = e.clientY - el.offsetTop;
+        el.style.zIndex = 100;
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const maxX = window.innerWidth - el.offsetWidth;
+        const maxY = window.innerHeight - el.offsetHeight;
+        const x = Math.max(0, Math.min(e.clientX - offsetX, maxX));
+        const y = Math.max(0, Math.min(e.clientY - offsetY, maxY));
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        coords.textContent = `${el.textContent}: X = ${Math.round(x)}, Y = ${Math.round(y)}`;
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          el.style.zIndex = 1;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

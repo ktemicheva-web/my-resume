@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Drag and Drop — Різна форма та RGBA</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #eef2ff;
+      font-family: Arial, sans-serif;
+    }
+    .draggable {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: grab;
+      user-select: none;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+    }
+    .draggable:active {
+      cursor: grabbing;
+    }
+    /* Квадрат */
+    #obj1 {
+      top: 80px;
+      left: 80px;
+      width: 120px;
+      height: 120px;
+      background: rgba(37, 99, 235, 0.45);
+      border-radius: 6px;
+    }
+    /* Коло */
+    #obj2 {
+      top: 80px;
+      left: 250px;
+      width: 130px;
+      height: 130px;
+      background: rgba(22, 163, 74, 0.45);
+      border-radius: 50%;
+    }
+    /* Прямокутник із заокругленими краями */
+    #obj3 {
+      top: 80px;
+      left: 430px;
+      width: 170px;
+      height: 100px;
+      background: rgba(220, 38, 38, 0.45);
+      border-radius: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="obj1" class="draggable">Квадрат</div>
+  <div id="obj2" class="draggable">Коло</div>
+  <div id="obj3" class="draggable">Прямокутник</div>
+
+  <script>
+    const items = document.querySelectorAll('.draggable');
+    items.forEach(el => {
+      let offsetX = 0, offsetY = 0, isDragging = false;
+
+      el.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        offsetX = e.clientX - el.offsetLeft;
+        offsetY = e.clientY - el.offsetTop;
+        el.style.zIndex = 100;
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        el.style.left = (e.clientX - offsetX) + 'px';
+        el.style.top = (e.clientY - offsetY) + 'px';
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          el.style.zIndex = 1;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

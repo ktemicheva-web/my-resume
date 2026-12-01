@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Drag and Drop — Скидання позицій та Touch</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+    }
+    #resetBtn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 200;
+    }
+    #resetBtn:hover {
+      background: #334155;
+    }
+    .draggable {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+    }
+    .draggable:active {
+      cursor: grabbing;
+    }
+    #obj1 {
+      top: 90px;
+      left: 80px;
+      width: 120px;
+      height: 120px;
+      background: rgba(37, 99, 235, 0.45);
+      border-radius: 6px;
+    }
+    #obj2 {
+      top: 90px;
+      left: 250px;
+      width: 130px;
+      height: 130px;
+      background: rgba(22, 163, 74, 0.45);
+      border-radius: 50%;
+    }
+    #obj3 {
+      top: 90px;
+      left: 430px;
+      width: 170px;
+      height: 100px;
+      background: rgba(220, 38, 38, 0.45);
+      border-radius: 24px;
+    }
+  </style>
+</head>
+<body>
+  <button id="resetBtn">Скинути позиції</button>
+  <div id="obj1" class="draggable" data-init-left="80px" data-init-top="90px">Квадрат</div>
+  <div id="obj2" class="draggable" data-init-left="250px" data-init-top="90px">Коло</div>
+  <div id="obj3" class="draggable" data-init-left="430px" data-init-top="90px">Прямокутник</div>
+
+  <script>
+    const items = document.querySelectorAll('.draggable');
+    items.forEach(el => {
+      let offsetX = 0, offsetY = 0, isDragging = false;
+
+      function startDrag(clientX, clientY) {
+        isDragging = true;
+        offsetX = clientX - el.offsetLeft;
+        offsetY = clientY - el.offsetTop;
+        el.style.zIndex = 100;
+      }
+
+      function moveDrag(clientX, clientY) {
+        if (!isDragging) return;
+        const maxX = window.innerWidth - el.offsetWidth;
+        const maxY = window.innerHeight - el.offsetHeight;
+        el.style.left = Math.max(0, Math.min(clientX - offsetX, maxX)) + 'px';
+        el.style.top = Math.max(0, Math.min(clientY - offsetY, maxY)) + 'px';
+      }
+
+      function endDrag() {
+        if (isDragging) {
+          isDragging = false;
+          el.style.zIndex = 1;
+        }
+      }
+
+      el.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+      document.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      document.addEventListener('mouseup', endDrag);
+
+      el.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchend', endDrag);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      items.forEach(el => {
+        el.style.left = el.dataset.initLeft;
+        el.style.top = el.dataset.initTop;
+      });
+    });
+  </script>
+</body>
+</html>
